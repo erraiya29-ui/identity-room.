@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>The Identity Room</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23292725%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23EAE4D9%22%20stroke-width%3D%222.6%22%3E%3Cpath%20d%3D%22M3.5%2010.3H12.5M8%2010.3V23%22%2F%3E%3Cpath%20d%3D%22M15.6%209V23%22%2F%3E%3Cpath%20d%3D%22M19.8%209V23M19.8%2010.3H24.6a3.3%203.3%200%200%201%200%206.6H19.8M24.4%2016.9L28%2023%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%223.5%22%20y%3D%2226%22%20width%3D%2225%22%20height%3D%221.2%22%20fill%3D%22%23A69B82%22%2F%3E%3C%2Fsvg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=EB+Garamond:wght@400;600&family=Fraunces:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAE4D9;--ink:#292725;--acc:#704653;--onacc:#fff;--hf:"Fraunces",Georgia,serif;--bf:"Inter",system-ui,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--card:color-mix(in srgb,var(--ink) 5%,var(--bg));--mute:color-mix(in srgb,var(--ink) 58%,var(--bg));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#292725;--ink:#EAE4D9;--acc:#A69B82;--onacc:#292725;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#292725;--ink:#EAE4D9;--acc:#A69B82;--onacc:#292725;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 0}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.brand .mg{height:28px;width:auto;display:block}.brand span{font:600 11px var(--hf);letter-spacing:.26em;text-transform:uppercase}.mg .lk{fill:var(--ink)}.mg .lp{fill:var(--plum,#704653)}.mg .lg{fill:#A69B82}.lock{text-align:center;margin:8px 0 22px}.lock .mg{width:170px;height:auto;display:inline-block}.lock h1{font:600 17px var(--hf);letter-spacing:.3em;text-transform:uppercase;margin:12px 0 0}.wel{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}.wel .mg{width:210px;height:auto}.wt{font:600 18px var(--hf);letter-spacing:.3em;text-transform:uppercase;margin:14px 0 6px}
+nav{display:flex;gap:18px;overflow-x:auto;margin-top:6px;scrollbar-width:none}
+nav a{color:var(--mute);text-decoration:none;white-space:nowrap;padding:6px 0 8px;font-size:14px;border-bottom:2px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--acc)}
+main{max-width:900px;margin:0 auto;padding:26px 16px 60px}
+h1{font:400 34px/1.15 var(--hf);margin:0 0 6px;letter-spacing:-.01em}
+h2{font:600 22px var(--hf);margin:28px 0 6px}h3{font:600 17px var(--hf);margin:18px 0 4px}
+.sub,.hint,small,.empty{color:var(--mute)}
+.sub{margin:0 0 18px}.hint{font-size:14px;margin:8px 0}
+.btn{all:unset;cursor:pointer;border:1px solid var(--ink);padding:8px 14px;font-size:14px;margin:6px 8px 6px 0;display:inline-block}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.danger{border-color:#b3261e;color:#b3261e}
+.btn:focus-visible,a:focus-visible,.row:focus-visible,.tab:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:16px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:6px}
+.tab{all:unset;cursor:pointer;white-space:nowrap;padding:8px 0;color:var(--mute);font-size:14px;border-bottom:2px solid transparent}
+.tab.on{color:var(--ink);border-color:var(--acc)}
+.row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;text-decoration:none;color:inherit}
+.rb{flex:1;min-width:0}.rb p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.rb b.dn{text-decoration:line-through;color:var(--mute)}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);flex:none;margin-top:2px;display:inline-block}
+.empty{border:1px dashed var(--line);padding:22px;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{all:unset;cursor:pointer;border:1px solid var(--line);padding:5px 12px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.chip.on{border-color:var(--acc);background:var(--card)}.chip img{width:18px;height:18px;object-fit:cover;border-radius:50%}
+.gal{margin-top:12px}.gal figure{margin:0;cursor:pointer}.gal img{width:100%;display:block;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.grid img{aspect-ratio:4/5;object-fit:cover}
+.mas{columns:2;gap:10px}.mas figure{break-inside:avoid;margin-bottom:10px}
+.cv{position:relative;border:1px dashed var(--line);overflow:auto}.cv figure{position:absolute;touch-action:none;cursor:grab}
+figcaption{font-size:12px;color:var(--mute)}
+.cover{width:100%;height:200px;object-fit:cover;display:block;margin-bottom:18px}
+.q{font:italic 400 22px/1.4 var(--hf);margin:10px 0;padding-left:14px;border-left:2px solid var(--acc)}
+.strip{display:flex;gap:8px;overflow-x:auto}.strip img{height:110px;width:auto;display:block}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--ink);width:min(480px,92vw);max-height:90vh;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;font-size:14px;margin:12px 0 0}
+input:not([type=checkbox]):not([type=color]),textarea,select{display:block;width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:9px 10px;margin-top:4px}
+input[type=color]{display:block;width:60px;height:34px;padding:0;border:1px solid var(--line);background:none;margin-top:4px}
+dialog img.pv{max-width:100%;max-height:40vh;display:block;margin:0 auto 6px}
+.acts{margin-top:16px}.bar{height:6px;background:var(--card);border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--acc)}
+.set{border-top:1px solid var(--line);padding-bottom:6px}
+.cps{display:flex;gap:16px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;font-size:14px;z-index:50;display:none;max-width:90vw}
+#toast.err{background:#b3261e;color:#fff}
+.bpl{margin:4px 0}.warn{border:1px solid #b3261e;padding:10px;margin-bottom:12px;font-size:14px}
+@media(min-width:700px){.mas{columns:3}h1{font-size:42px}}
+@media print{header,.noprint,#toast,body::before{display:none!important}body{background:#fff;color:#000}.sub,small{color:#444}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#home" aria-label="The Identity Room, ke Home"><svg class="mg" viewBox="0 12 140 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monogram TIR"><path class="lk" d="M10 20H50V29H46.8V23.2H35V72.8H42V76H18V72.8H25V23.2H13.2V29H10Z M58 20H82V23.2H75V72.8H82V76H58V72.8H65V23.2H58Z M85 20H108C121 20 128 27 128 36C128 45 122 51 112 52.6L124.5 72.8H131V76H111V72.8H115L104 53H102V72.8H109V76H85V72.8H92V23.2H85Z M102 23.2V49.8H107C114 49.8 118.5 44.5 118.5 36.5C118.5 27.5 114 23.2 107 23.2Z"/><path class="lp" d="M70.5 81.4L73.6 84.6L70.5 87.8L67.4 84.6Z"/><rect class="lg" x="10" y="84" width="54" height="1.2"/><rect class="lg" x="77" y="84" width="54" height="1.2"/></svg><span>The Identity Room</span></a><nav id="nav"></nav></header>
+<main id="main"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
